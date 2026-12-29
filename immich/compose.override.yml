@@ -1,0 +1,11 @@
+# Ergänzt die offizielle docker-compose.yml (setup.sh speichert sie als compose.yml).
+services:
+  immich-server:
+    networks:
+      default:
+      proxy:
+        aliases: [immich]
+
+networks:
+  proxy:
+    external: true

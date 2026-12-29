@@ -1,0 +1,7 @@
+# Zugangsdaten und Nutzdaten gehören nie ins Repo
+.env
+authentik/*
+!authentik/compose.override.yml
+immich/*
+!immich/compose.override.yml
+*.sql

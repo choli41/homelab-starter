@@ -1,0 +1,17 @@
+# Ergänzt die offizielle compose.yml (lädt setup.sh herunter).
+services:
+  server:
+    networks:
+      default:
+      proxy:
+        aliases: [authentik]
+  worker:
+    # Ohne Docker-Socket: Authentik braucht ihn nur, um selbst Container zu starten.
+    volumes: !override
+      - ./data:/data
+      - ./certs:/certs
+      - ./custom-templates:/templates
+
+networks:
+  proxy:
+    external: true
