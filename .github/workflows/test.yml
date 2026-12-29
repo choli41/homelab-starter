@@ -49,7 +49,8 @@ jobs:
           done
           exit 1
       - name: Erreichbar über das Tunnel-Netz
-        run: docker run --rm --network proxy curlimages/curl -fsS -H 'Host: cloud.example.com' '${{ matrix.internal }}'
+        run: |
+          docker run --rm --network proxy curlimages/curl -fsS -H 'Host: cloud.example.com' '${{ matrix.internal }}'
       - name: Nextcloud ist installiert
         if: matrix.service == 'nextcloud'
         run: |
