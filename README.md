@@ -10,13 +10,7 @@ Eigene Cloud für zu Hause: Fotos, Dateien und ein gemeinsamer Login, ohne offen
 | **Immich** | Fotos und Videos, Alternative zu Google Photos | [Website](https://immich.app) · [Installation](https://docs.immich.app/install/docker-compose) · [Apps](https://immich.app/download) |
 | **Nextcloud** | Dateien, Kalender, Kontakte | [Website](https://nextcloud.com) · [Handbuch](https://docs.nextcloud.com/server/latest/admin_manual/) · [Apps](https://nextcloud.com/install/) |
 
-```text
-Browser unterwegs ──► Cloudflare ──► Tunnel ──┬─► Authentik   login.deine-domain.ch
-                                              ├─► Nextcloud   cloud.deine-domain.ch
-                                              └─► Immich      fotos.deine-domain.ch
-
-Deine Geräte ───────► Tailscale ─────────────────► Server direkt
-```
+![Übersicht: Vom Internet geht es über Cloudflare und einen Tunnel zum Server, von eigenen Geräten direkt über Tailscale. Auf dem Server laufen cloudflared, Authentik, Immich und Nextcloud in Docker.](docs/uebersicht.png)
 
 ## Was du brauchst
 

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><title>Homelab-Starter</title>
+<!-- Bild neu erzeugen: Chrome headless, 1400x980, device-scale-factor 1.5. Logos: homarr-labs/dashboard-icons (CDN) -->
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1400px;height:980px;overflow:hidden}
+body{position:relative;font-family:"Segoe UI",sans-serif;color:#fff;background:#07131f}
+#bg,#wires{position:absolute;inset:0}
+.p{position:absolute;border:2.5px solid #9fe4ff;border-radius:16px;background:linear-gradient(160deg,rgba(9,30,46,.95),rgba(4,14,24,.96));box-shadow:0 0 16px rgba(70,190,255,.5),inset 0 0 22px rgba(40,140,200,.16);padding:14px 16px}
+.p.v{border-color:#c79bff;box-shadow:0 0 16px rgba(170,100,255,.55),inset 0 0 22px rgba(130,70,220,.2)}
+h2{font-size:25px;font-weight:650;line-height:1.15;letter-spacing:.1px}h2 small{font-weight:400;font-size:19px;color:#d5e6f0}
+.sub{font-size:16.5px;color:#cfe0ea;line-height:1.3}
+.h{display:flex;align-items:center;gap:13px}
+ul.c{list-style:none;padding:0;font-size:17px;line-height:1.5}ul.c li{white-space:nowrap}ul.c li::before{content:"✓";color:#4bef62;font-weight:800;margin-right:10px}
+img{object-fit:contain;flex:none}.inv{filter:invert(1)}.g{display:grid;gap:7px}
+.t{display:flex;align-items:center;gap:11px;border:1.5px solid rgba(110,190,225,.6);border-radius:10px;background:rgba(8,32,50,.75);padding:5px 10px;min-width:0}
+.t.v{border-color:#b98cff;background:rgba(48,22,84,.6)}.big .t{padding:9px 10px}.t.d{border-style:dashed}
+.t>img,.t>svg{width:33px;height:33px;flex:none;object-fit:contain}
+.t b{display:block;font-size:16.5px;font-weight:650;line-height:1.15;white-space:nowrap}.t span{display:block;font-size:13.5px;color:#c6d8e3;line-height:1.2;white-space:nowrap}
+svg.i{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lx{border:2px solid rgba(120,215,255,.75);border-radius:12px;padding:9px 10px;background:rgba(5,22,36,.7)}
+.lx h3{font-size:18px;font-weight:650;margin:0 0 7px 2px;white-space:nowrap}.lx h3 small{font-weight:400;font-size:14.5px;color:#c6d8e3}
+#foot{display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+#foot div{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.2}#foot div+div{border-left:1.5px solid #3b6c86;padding-left:22px}#foot svg{width:38px;height:38px}
+h2{font-size:28px}h2 small{font-size:20px}.sub{font-size:19px}ul.c{font-size:20px}
+.t{padding:8px 12px;gap:13px}.t>img,.t>svg{width:40px;height:40px}.t b{font-size:20px;white-space:nowrap}.t span{font-size:17px}
+.lx h3{font-size:21px}.lx .t{padding:13px 14px}.lx .t>img,.lx .t>svg{width:52px;height:52px}
+.t{padding:5px 12px}.lx .t{padding:20px 14px}.su .t{padding:12px 14px}
+#bg{width:1800px;height:1200px}
+#foot{padding:0 20px}#foot div{font-size:18px;gap:10px;border:0!important;padding:0!important}#foot i{font-style:normal;font-weight:700;width:36px;height:36px;border-radius:50%;border:2px solid #9fe4ff;display:grid;place-items:center;flex:none}
+</style></head><body>
+<svg id="bg" viewBox="0 0 1800 1200"><defs>
+<radialGradient id="w"><stop offset="0" stop-color="#ffb45a" stop-opacity=".95"/><stop offset=".35" stop-color="#e06a1c" stop-opacity=".45"/><stop offset="1" stop-color="#e06a1c" stop-opacity="0"/></radialGradient>
+<radialGradient id="b"><stop offset="0" stop-color="#1c6fa8" stop-opacity=".7"/><stop offset="1" stop-color="#0b2a44" stop-opacity="0"/></radialGradient>
+<radialGradient id="u"><stop offset="0" stop-color="#7a3fd0" stop-opacity=".6"/><stop offset="1" stop-color="#2a1050" stop-opacity="0"/></radialGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#5a3620"/><stop offset="1" stop-color="#24140c"/></linearGradient>
+<linearGradient id="lf" x2="1" y2="1"><stop stop-color="#5fae54"/><stop offset="1" stop-color="#123d22"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="2"/></filter></defs>
+<rect width="1800" height="1200" fill="#08131f"/>
+<ellipse cx="900" cy="560" rx="900" ry="560" fill="url(#b)"/><ellipse cx="20" cy="560" rx="420" ry="500" fill="url(#u)"/><ellipse cx="1790" cy="420" rx="330" ry="420" fill="url(#u)"/>
+<circle cx="262" cy="92" r="250" fill="url(#w)"/><circle cx="1760" cy="1010" r="330" fill="url(#w)" opacity=".7"/>
+<rect y="176" width="440" height="15" fill="url(#wood)"/>
+<g filter="url(#bl)" opacity=".5"><g fill="#ffb45a"><circle cx="455" cy="230" r="9"/><circle cx="1705" cy="200" r="13"/><circle cx="1745" cy="255" r="7"/><circle cx="470" cy="300" r="6"/></g></g>
+<!-- Lampe -->
+<g transform="translate(262 0)"><path d="M-36 176h72l-6-16h-60z" fill="#2a1a10"/><path d="M-32 160V62q0-32 32-32t32 32v98" fill="none" stroke="#130d09" stroke-width="5"/><path d="M0 30v22" stroke="#130d09" stroke-width="5"/><rect x="-10" y="50" width="20" height="17" rx="3" fill="#7a5630"/><path d="M-10 67c-20 20-19 52 10 58 29-6 30-38 10-58z" fill="#ffd38a" fill-opacity=".55" stroke="#ffe7ba" stroke-width="1.5"/><path d="M-6 70l-4 30 6-16 4 22 4-22 6 16-4-30" fill="none" stroke="#fff6dc" stroke-width="2.6"/></g>
+<!-- Pflanze -->
+<g transform="translate(86 176)"><path d="M-34-48h68l-9 48h-50z" fill="#7b4a35"/><path d="M-37-54h74v11h-74z" fill="#94593f"/>
+<g fill="url(#lf)" stroke="#0c2a17"><path d="M0-52C-30-80-70-84-88-58-58-44-28-42 0-52z"/><path d="M0-52C-36-92-50-130-28-160 4-134 14-94 0-52z"/><path d="M0-52C6-104 34-138 66-140 68-104 40-70 0-52z"/><path d="M0-52C28-76 66-78 88-52 60-36 26-40 0-52z"/><path d="M0-52C-22-108-66-130-88-116-78-84-44-58 0-52z"/></g></g>
+<!-- Weinflasche, Glas, Handball -->
+<g transform="translate(395 176)"><circle cx="-32" cy="-24" r="24" fill="#e8c24a"/><g fill="none" stroke="#295fae" stroke-width="3.4"><path d="M-56-24q24 13 48 0M-32-48q-13 24 0 48M-50-40q18 5 36 0"/></g></g>
+</svg>
+<svg id="wires" viewBox="0 0 1400 980" fill="none"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#e6f8ff"/></marker><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#59c8ff"/></filter></defs>
+<g filter="url(#gl)" stroke="#dff5ff" stroke-width="5" stroke-linejoin="round">
+<path d="M655 84H716" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M1132 168V204" marker-end="url(#a)"/><path d="M1132 338V376" marker-end="url(#a)"/>
+<path d="M398 272H432" marker-end="url(#a)"/><path d="M640 338V376" marker-end="url(#a)"/></g>
+</svg>
+<div id="app"></div>
+<script>
+const I={ // Linien-Icons
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18-6-6-6-12 0-18"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+net:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
+wifi:'<path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0"/><circle cx="12" cy="20" r=".8"/>',
+home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M16 5a3.5 3.5 0 010 6.500M18 14c3 1 4 3 4 6"/>',
+server:'<rect x="3" y="4" width="18" height="7" rx="1.500"/><rect x="3" y="13" width="18" height="7" rx="1.500"/><path d="M7 7.500h.01M7 16.500h.01M12 7.500h5M12 16.500h5"/>',
+bulb:'<path d="M9 18h6M10 21h4M8 14a6 6 0 118 0c-1 1-1 2-1 4H9c0-2 0-3-1-4"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.500h2"/>',laptop:'<rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 20h20"/>',
+tv:'<rect x="2" y="4" width="20" height="13" rx="1.500"/><path d="M8 21h8M12 17v4"/>',speaker:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6" r="1"/>',
+robot:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M4 15h16"/>',wash:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 6h3M16 6h.01M8 14q2-2 4 0t4 0"/>',cam:'<rect x="2" y="7" width="13" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>',drop:'<path d="M12 3s7 7 7 11.500a7 7 0 01-14 0C5 10 12 3 12 3z"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>',
+wine:'<path d="M7 3h10c1 6-1 11-5 11S6 9 7 3zM12 14v7M8 21h8M7 8h10"/>',wall:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 8h5v6H6zM14 8h4M14 11h4M14 14h4M12 18v3"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M3 12q9 5 18 0M12 3q-5 9 0 18M5.500 6q6.500 3 13 0"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1.500M15 13v1.500M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/>',horse:'<path d="M5 21c0-9 2-14 9-16l1-3 2 4c3 2 4 5 5 8l-3 2-5-3c0 4 2 5 2 8M9 9c-3 2-5 5-5 9"/>',
+code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>',chart:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M5 12h4l2-4 3 7 2-3h3M8 21h8"/>',gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200L19 19M19 5l-2.800 2.800M7.800 16.200L5 19"/>',cloud:'<path d="M7 19a5 5 0 01-.500-10A6 6 0 0118 10a4.500 4.500 0 010 9z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'};
+const ic=(n,s=34,c='#fff')=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" style="stroke:${c};flex:none">${I[n]}</svg>`;
+const lo=(n,s=48)=>`<img ${/^(docker|vaultwarden|tailscale)$/.test(n)?'class="inv" ':''}src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/${n}.svg" width="${s}" height="${s}" alt="">`;
+const t=(i,b,s,k='')=>`<div class="t ${k}">${i[0]=='<'?i:i[0]=='~'?ic(i.slice(1)):lo(i,33)}<div><b>${b}</b><span>${s}</span></div></div>`;
+const p=(x,y,w,h,c,k='',st='')=>`<section class="p ${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${c}</section>`;
+const g=(n,a,r='')=>`<div class="g" style="grid-template-columns:repeat(${n},minmax(0,1fr));${r}">${a.join('')}</div>`;
+const ck=a=>`<ul class="c">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+// Geräte
+const tiny=(w,id)=>`<svg width="${w}" viewBox="0 0 200 48"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#3b4148"/><stop offset="1" stop-color="#0c0f13"/></linearGradient></defs><rect x="2" y="2" width="196" height="42" rx="4" fill="url(#${id})" stroke="#69747e"/><g fill="#050709">${[...Array(15)].map((_,i)=>`<rect x="${76+i*5}" y="8" width="2.500" height="30"/>`).join('')}</g><rect x="12" y="13" width="17" height="7" rx="1" fill="#1d6fd0"/><rect x="34" y="13" width="17" height="7" rx="1" fill="#1d6fd0"/><circle cx="17" cy="32" r="3" fill="#000" stroke="#667"/><circle cx="29" cy="32" r="3" fill="#000" stroke="#667"/><circle cx="177" cy="17" r="7" fill="#111" stroke="#e33" stroke-width="1.500"/><circle cx="177" cy="17" r="2" fill="#ff5a4a"/><text x="152" y="38" fill="#aab" font-size="7" font-family="Segoe UI">ThinkCentre</text></svg>`;
+const h=(i,a,s='',x='')=>`<div class="h">${i}<div><h2>${a}</h2>${s?`<div class="sub">${s}</div>`:''}</div>${x}</div>`;
+let o='';
+// oben
+o+=`<svg style="position:absolute;left:440px;top:14px;filter:drop-shadow(0 0 10px #59c8ff)" width="222" height="136" viewBox="0 0 222 136"><path d="M52 122C6 122-2 72 38 62 38 24 84 8 108 34c30-24 74-4 70 32 46 4 42 56 2 56z" fill="#33597a" stroke="#dff5ff" stroke-width="3"/><g transform="translate(88 32) scale(1.900)" fill="none" stroke="#fff" stroke-width="1.700">${I.globe}</g><text x="110" y="108" text-anchor="middle" fill="#fff" font-size="25" font-weight="700" font-family="Segoe UI">Internet</text></svg>`;
+o+=p(724,18,660,150,`<div style="display:flex;gap:34px;align-items:center;height:100%"><div style="text-align:center">${lo('cloudflare',84)}<h2 style="margin-top:-8px">Cloudflare</h2></div>${ck(['Deine Domain mit HTTPS','Tunnel nach Hause, ohne offene Ports','Gratis-Tarif: höchstens 100 MB pro Upload'])}</div>`,'','padding:8px 26px');
+o+=p(440,210,400,128,`<div class="h" style="gap:18px;height:100%">${lo('tailscale',58)}<div><h2>Tailscale</h2><div class="sub">Privates VPN, nur für dich</div><div class="sub">Verwaltung, grosse Uploads</div></div></div>`,'v','padding:8px 22px');
+o+=p(880,210,504,128,`<div class="h" style="gap:20px;height:100%">${ic('shield',62,'#7fdcff')}<div><h2>Dein Router</h2><div class="sub">Alle Ports bleiben zu</div><div class="sub">Der Server baut den Tunnel selbst auf</div></div></div>`,'','padding:8px 22px');
+// links
+o+=p(16,206,380,266,h(ic('users',36),'Deine Geräte')+g(1,[t('~phone','Handy','Apps von Immich und Nextcloud'),t('~laptop','Laptop','Dateien und Verwaltung'),t('~globe','Browser unterwegs','über Cloudflare, ohne VPN')],'margin-top:8px;gap:6px'));
+o+=p(16,488,380,266,h(ic('globe',36),'Adressen <small>(Beispiel)</small>')+g(1,[t('authentik','login.deine-domain.ch','Anmeldung'),t('nextcloud','cloud.deine-domain.ch','Dateien und Kalender'),t('immich','fotos.deine-domain.ch','Fotos und Videos')],'margin-top:8px;gap:6px'));
+o+=p(16,770,380,84,`<div class="h" style="height:100%">${ic('db',42)}<div><h2 style="font-size:24px">Backup</h2><div class="sub">auf ein anderes Gerät</div></div></div>`,'v','padding:6px 18px');
+// Server
+o+=p(440,382,944,472,`<div class="h">${ic('server',50)}<div style="flex:1"><h2>Dein Server</h2><div class="sub">Ubuntu oder Debian · 8 GB RAM empfohlen · SSD</div></div>${tiny(228,'t1').replace(/<text[\s\S]*?<\/text>/g,'')}</div>
+<div class="lx" style="margin-top:14px;padding:14px 16px"><h3 class="h" style="gap:10px;margin-bottom:12px">${ic('grid',32)}<span>Docker-Dienste</span></h3>${g(2,[t('cloudflare','cloudflared','Verbindung zu Cloudflare'),t('immich','Immich','Fotos und Videos vom Handy sichern'),t('authentik','Authentik','Ein Login für Immich und Nextcloud','v'),t('nextcloud','Nextcloud','Dateien, Kalender und Kontakte')],'gap:12px')}</div>
+<div class="su" style="margin-top:16px">${t('~code','./setup.sh deine-domain.ch','bereitet alles vor: Konfiguration, Netz und zufällige Passwörter')}</div>`,'','padding:16px 20px');
+o+=`<section class="p" id="foot" style="left:16px;top:872px;width:1368px;height:90px">${['Docker<br>installieren','Repo holen,<br>setup.sh','Tailscale<br>verbinden','Immich<br>starten','Authentik und<br>Nextcloud','Cloudflare<br>Tunnel','Gemeinsamer<br>Login'].map((x,i)=>`<div><i>${i+1}</i><span>${x}</span></div>`).join('')}</section>`;
+document.getElementById('app').innerHTML=o;
+</script></body></html>
